@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aera Swim website</title>
+<meta name="claude:search" content="A multi-page website for Aera Swim, a New York swim studio built around private endless pools, with pages for classes, a weekly timetable, a clinic menu, memberships, about and a lane booking form. It pairs full-bleed Australian beach and ocean-pool photography with sand, teal and coral color fields, a giant display wordmark and hairline-ruled sections, in the spirit of a boutique fitness or spa site.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="hdr over" id="hdr">
+  <a class="mark lock" href="#home" aria-label="Aera Swim home">Aera<small>Swim</small></a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#classes">Classes</a>
+    <a href="#timetable">Timetable</a>
+    <a href="#clinic">Clinic</a>
+    <a href="#memberships">Memberships</a>
+    <a href="#about">About</a>
+  </nav>
+  <div class="acts">
+    <a class="btn out sm" href="#memberships">Intro week</a>
+    <a class="btn pri sm" href="#book">Book a lane</a>
+    <button class="btn out sm menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="page" id="p-home">
+  <div class="hero dark">
+    <img src="img/ocean-pool-lanes.jpg" alt="Swimmers doing laps in an ocean pool beside breaking surf">
+    <div class="strip">
+      <span class="eye">Welcome to<br>your new AERA</span>
+      <span class="eye">Mon–Sun · 6am–9pm</span>
+      <span class="eye cue">Scroll to explore</span>
+    </div>
+    <div class="word lock" aria-hidden="true">Aera<small>Swim</small></div>
+  </div>
+
+  <div class="band"><div class="wrap">
+    <div class="two">
+      <h1 class="h-serif">Your own lane.<br>Your own current.</h1>
+      <p class="lead">Aera Swim is a swim studio built around private endless pools. Every swimmer gets their own lane, a current set to their pace, and a coach calling the set, with a strength mat beside every pool and a clinic for recovery.</p>
+    </div>
+    <div class="metrics" style="margin-top:var(--s8)">
+      <div><strong>6</strong><span class="eye muted">Private lanes</span></div>
+      <div><strong>32°C</strong><span class="eye muted">Water temp</span></div>
+      <div><strong>45</strong><span class="eye muted">Minute classes</span></div>
+      <div><strong>1:1</strong><span class="eye muted">Lane per swimmer</span></div>
+    </div>
+  </div></div>
+
+  <div class="band mission"><div class="wrap">
+    <p class="eye">Our mission</p>
+    <p class="mtext">To provide swim workouts for everyone, and the chance to train the way you need to in the water.</p>
+    <div class="steps who">
+      <div><b>~</b><h3>Cross-train</h3><p class="min">Build engine and mobility without more pounding on the pavement. Swim + Strength and Endurance fit around a running or lifting week.</p></div>
+      <div><b>~</b><h3>Train for a triathlon</h3><p class="min">Pace work against a current you control, sighting drills and long sets for open-water season. Start with Tempo and Endurance.</p></div>
+      <div><b>~</b><h3>Keep moving through injury</h3><p class="min">Warm water and a current set to you make for low-impact sessions. Book a clinic assessment first and check with your doctor or physio.</p></div>
+      <div><b>~</b><h3>Swim better</h3><p class="min">Technique cues in every class, and your stroke on video in the lane. Aerobic is the place to start.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><h2 class="h-serif">Five ways to swim</h2><a class="btn link" href="#classes">All classes</a></div>
+    <div class="grid3" id="homeClasses"></div>
+  </div></div>
+
+  <div class="band" style="background:var(--sand-100)"><div class="wrap">
+    <div class="sec-head"><div><p class="eye muted" id="todayLabel">Today</p><h2 class="h-serif" style="margin-top:8px">On the timetable</h2></div><a class="btn out" href="#timetable">Full week</a></div>
+    <div class="rows" id="homeRows"></div>
+  </div></div>
+
+  <section class="split deep band">
+    <img src="img/island-passage.jpg" alt="Calm turquoise water between forested islands">
+    <div>
+      <ul class="feats" data-feats="lane:Clinical assessments,drop:Lymphatic drainage,cup:Cupping,leaf:Assisted stretch"></ul>
+      <h2 class="stitle">The<br>Clinic</h2>
+      <p class="lead">Two treatment rooms off the pool deck. Start with an assessment of how you move in and out of the water, then book the work that keeps you swimming.</p>
+      <a class="btn ph" href="#clinic" style="margin-top:var(--s5)">Explore the clinic</a>
+    </div>
+  </section>
+
+  <div class="band center"><div class="wrap">
+    <h2 class="h-serif" style="text-transform:uppercase">About</h2>
+    <p class="eye" style="margin-top:12px">Australian swim culture,<br>brought indoors in NYC</p>
+    <div class="gal">
+      <img src="img/steps-sunbathers.jpg" alt=""><img src="img/rock-pool.jpg" alt=""><img src="img/ocean-pool-lanes.jpg" alt=""><img src="img/palms-lookout.jpg" alt=""><img src="img/lorikeet-palm.jpg" alt="">
+    </div>
+    <a class="btn out" href="#about" style="margin-top:var(--s7)">Our story</a>
+  </div></div>
+</section>
+
+<!-- CLASSES -->
+<section class="page" id="p-classes">
+  <div class="hero phero dark">
+    <img src="img/surf-break.jpg" alt="A surfer riding white water with others paddling out">
+    <div class="ptitle"><p class="eye">Classes</p><h1 class="h-display">Find your set</h1><p>Five class formats, all 40 to 60 minutes, all in your own lane. Pick by how you want to feel when you get out.</p></div>
+  </div>
+  <div class="band"><div class="wrap">
+    <h2 class="h-mid" style="margin-bottom:var(--s6)">How a class works</h2>
+    <div class="steps">
+      <div><b>1</b><h3>Arrive and suit up</h3><p class="min">Towels, caps and goggles are waiting. Lockers and showers on site.</p></div>
+      <div><b>2</b><h3>Warm up on the mat</h3><p class="min">Five minutes of mobility beside your lane while the coach sets the plan.</p></div>
+      <div><b>3</b><h3>Swim the set</h3><p class="min">Your current rises and falls on the coach's call. Nobody to overtake, nobody in your way.</p></div>
+      <div><b>4</b><h3>Cool down</h3><p class="min">An easy swim, a stretch, and your lane data on the screen before you leave.</p></div>
+    </div>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <div class="wide-cards" id="classList"></div>
+  </div></div>
+</section>
+
+<!-- TIMETABLE -->
+<section class="page" id="p-timetable">
+  <div class="hero phero dark">
+    <img src="img/beach-volleyball.jpg" alt="People playing beach volleyball on a wide sandy beach">
+    <div class="ptitle"><p class="eye">Timetable</p><h1 class="h-display">This week</h1><p>Classes run every day from 6am to 9pm. Each class has six lanes; book one and it's yours for the session.</p></div>
+  </div>
+  <div class="band"><div class="wrap">
+    <div class="days" id="days" role="group" aria-label="Day"></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by class type"></div>
+    <div class="rows" id="ttRows"></div>
+    <p class="note">Sample schedule, coaches and availability for layout only.</p>
+  </div></div>
+</section>
+
+<!-- CLINIC -->
+<section class="page" id="p-clinic">
+  <div class="hero phero dark">
+    <img src="img/rock-pool.jpg" alt="People wading in a shallow rock pool on a sandstone shelf">
+    <div class="ptitle"><p class="eye">The Clinic</p><h1 class="h-display">Recover well</h1><p>Assessments and hands-on treatments for swimmers, beside the pool deck.</p></div>
+  </div>
+  <div class="band"><div class="wrap">
+    <div class="two" style="align-items:start;margin-bottom:var(--s8)">
+      <h2 class="h-serif">Start with an assessment</h2>
+      <p class="lead">Your first clinic visit looks at how you move on land and in the water: shoulder and hip range, posture, and your stroke on video in the lane. You leave with a plan, which classes to book and which treatments help.</p>
+    </div>
+    <div id="treatments"></div>
+    <p class="note">Sample prices for layout only. Treatments are not a substitute for medical care; check with your doctor if you have a condition.</p>
+  </div></div>
+  <section class="split stone band">
+    <img src="img/steps-sunbathers.jpg" alt="People resting in the sun on concrete steps above a rocky beach">
+    <div>
+      <h2 class="stitle">Pair it</h2>
+      <p class="lead">Book a treatment straight after Recovery + Mobility, or add the clinic to any membership for a members' rate.</p>
+      <a class="btn out" href="#memberships" style="margin-top:var(--s5);border-color:currentColor">See memberships</a>
+    </div>
+  </section>
+</section>
+
+<!-- MEMBERSHIPS -->
+<section class="page" id="p-memberships">
+  <div class="hero phero dark">
+    <img src="img/cove-lifeguards.jpg" alt="Swimmers and lifeguards on a beach below sandstone cliffs">
+    <div class="ptitle"><p class="eye">Memberships</p><h1 class="h-display">Join the lane</h1><p>Start with an intro week, then swim on a monthly plan or with a pack.</p></div>
+  </div>
+  <div class="band"><div class="wrap">
+    <div class="plans" id="plans"></div>
+    <h2 class="h-mid" style="margin:var(--s8) 0 var(--s5)">Class packs</h2>
+    <div class="packs" id="packs"></div>
+    <p class="note">Sample prices for layout only.</p>
+  </div></div>
+  <div class="band" style="background:var(--sand-100)"><div class="wrap" style="max-width:860px">
+    <h2 class="h-serif" style="margin-bottom:var(--s6)">Questions</h2>
+    <div id="faq"></div>
+  </div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="p-about">
+  <div class="hero phero dark">
+    <img src="img/palms-lookout.jpg" alt="Tall palms on a lookout above a bay of islands">
+    <div class="ptitle"><p class="eye">About</p><h1 class="h-display">Salt, sun, laps</h1><p>Australian swim culture, brought indoors in NYC.</p></div>
+  </div>
+  <div class="band mission"><div class="wrap">
+    <p class="eye">Our mission</p>
+    <p class="mtext">To provide swim workouts, and to give everyone who wants it the chance to cross-train, train for a triathlon, keep moving with low-impact exercise while injured, or simply improve their skills in the water.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="two" style="align-items:start">
+      <h2 class="h-serif">Why Australia</h2>
+      <div>
+        <p class="lead">In Sydney the day starts in the water. Ocean pools carved into sandstone, lap lanes beside the surf, a coffee after and a long stretch in the sun. Swimming is the training, the social life and the recovery.</p>
+        <p class="lead" style="margin-top:var(--s4)">Aera Swim brings that rhythm indoors in New York. Your lane is private, the water is warm all year, and the current makes every session feel like the open coast without the rip.</p>
+      </div>
+    </div>
+    <div class="gal">
+      <img src="img/steps-sunbathers.jpg" alt=""><img src="img/rock-pool.jpg" alt=""><img src="img/ocean-pool-lanes.jpg" alt=""><img src="img/island-islet.jpg" alt=""><img src="img/poinciana-bloom.jpg" alt="">
+    </div>
+  </div></div>
+  <div class="band" style="background:var(--sand-100)"><div class="wrap">
+    <h2 class="h-mid" style="margin-bottom:var(--s6)">What we believe</h2>
+    <div class="steps">
+      <div><b>~</b><h3>Your own water</h3><p class="min">No lane-sharing, no waiting at the wall. The pool is yours for the session.</p></div>
+      <div><b>~</b><h3>Coached, not crowded</h3><p class="min">Small classes, one coach on deck, every swimmer seen.</p></div>
+      <div><b>~</b><h3>Recovery is training</h3><p class="min">The clinic and mobility classes are part of the plan, not an extra.</p></div>
+      <div><b>~</b><h3>Any level</h3><p class="min">If you can swim a length, the current adjusts to you.</p></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="sec-head"><h2 class="h-serif">Coaches</h2><a class="btn link" href="#timetable">See their classes</a></div>
+    <div class="grid3" id="coaches" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div>
+    <p class="note">Sample coaches for layout only.</p>
+  </div></div>
+</section>
+
+<!-- BOOK -->
+<section class="page" id="p-book">
+  <div class="hero phero dark" style="min-height:clamp(300px,40vh,420px)">
+    <img src="img/surf-break.jpg" alt="">
+    <div class="ptitle"><p class="eye">Book</p><h1 class="h-display">Book a lane</h1></div>
+  </div>
+  <div class="band"><div class="wrap book">
+    <form id="bookForm" novalidate>
+      <div class="fgrid">
+        <fieldset class="f full"><legend>Class</legend><div class="opts" id="bkType"></div></fieldset>
+        <div class="f"><label for="bkDay">Day</label><select id="bkDay"></select></div>
+        <div class="f"><label for="bkTime">Time</label><select id="bkTime"></select></div>
+        <div class="f"><label for="bkName">Name</label><input id="bkName" autocomplete="name"></div>
+        <div class="f" id="fEmail"><label for="bkEmail">Email</label><input id="bkEmail" type="email" autocomplete="email"><span class="help">We send your lane code here.</span></div>
+        <div class="f" id="fPhone"><label for="bkPhone">Mobile</label><input id="bkPhone" type="tel" autocomplete="tel"><span class="help">For day-of changes only.</span></div>
+        <div class="f"><label for="bkLevel">Swimming level</label><select id="bkLevel"><option>I can swim a length</option><option>I swim laps regularly</option><option>I train or compete</option></select></div>
+        <div class="f full"><label for="bkNotes">Anything the coach should know</label><textarea id="bkNotes" rows="3"></textarea></div>
+      </div>
+      <button class="btn pri" type="submit" style="margin-top:var(--s6)">Request this lane</button>
+      <div id="bkDone" class="done" hidden style="margin-top:var(--s5)"></div>
+    </form>
+    <aside class="summary">
+      <p class="eye muted">Your booking</p>
+      <dl id="bkSum"></dl>
+      <p class="note" style="margin-top:0">This is a preview of the booking flow. No booking is made and nothing is sent.</p>
+    </aside>
+  </div></div>
+</section>
+
+</main>
+
+<section class="cta band">
+  <div><p class="eye">Intro week</p><h2 class="h-serif" style="margin-top:8px">Three classes, seven days.</h2></div>
+  <a class="btn" href="#memberships">Start your intro week</a>
+</section>
+
+<footer class="ftr dark">
+  <div class="wrap">
+    <div class="cols">
+      <div><p class="lead" style="max-width:36ch">Welcome to your new AERA. Private endless-pool swim classes and a recovery clinic in New York.</p></div>
+      <div><p class="eye" style="margin-bottom:12px">Swim</p><a href="#classes">Classes</a><a href="#timetable">Timetable</a><a href="#book">Book a lane</a></div>
+      <div><p class="eye" style="margin-bottom:12px">Recover</p><a href="#clinic">Clinic</a><a href="#memberships">Memberships</a></div>
+      <div><p class="eye" style="margin-bottom:12px">Studio</p><a href="#about">About</a><span style="display:block;padding:4px 0">New York, NY</span><span style="display:block;padding:4px 0">Mon–Sun 6am–9pm</span></div>
+    </div>
+    <div class="big lock" aria-hidden="true">Aera<small>Swim</small></div>
+    <div class="fine"><span>© 2026 Aera Swim</span><span>Prices, schedule and coaches shown are samples.</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const IC={
+ lane:'<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M12 5v2.5M12 10.5v3M12 16.5v2.5"/>',
+ drop:'<path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11Z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>',
+ cup:'<circle cx="8" cy="9" r="4"/><circle cx="16.5" cy="14.5" r="4"/><circle cx="8" cy="9" r="1.2"/><circle cx="16.5" cy="14.5" r="1.2"/>',
+ leaf:'<path d="M12 21V11M12 11C12 7 9 4.5 5 4.5c0 4 2.5 6.5 7 6.5ZM12 13c0-4 3-6.5 7-6.5 0 4-2.5 6.5-7 6.5Z"/>',
+ timer:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 2.5h4M18 6.5l1.5-1.5"/>',
+ strength:'<path d="M7.5 12h9M4.5 8.5v7M7.5 7v10M16.5 7v10M19.5 8.5v7M2.5 12h2M19.5 12h2"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+document.querySelectorAll('[data-feats]').forEach(u=>{u.innerHTML=u.dataset.feats.split(',').map(p=>{const[k,t]=p.split(':');return `<li>${svg(k)}${t}</li>`}).join('')});
+
+const CL=[
+ {k:'strength',type:'Swim + Strength',name:'Current & Core',min:50,lvl:4,img:'img/surf-break.jpg',
+  d:'Alternate blocks in your lane and on the mat beside it: a swim set, then bands, kettlebells and bodyweight work, then back in the water.',
+  b:['Full-body strength and conditioning','Best two to three times a week','Bring trainers for the mat']},
+ {k:'tempo',type:'Tempo',name:'Pace Ladder',min:45,lvl:4,img:'img/ocean-pool-lanes.jpg',
+  d:'Interval work against a current that changes speed on the coach\'s call. Ladders, broken sets and race-pace efforts.',
+  b:['Speed and stroke rate','Good for triathletes and returning swimmers','Heart-rate screen in every lane']},
+ {k:'endurance',type:'Endurance',name:'The Long Swim',min:60,lvl:3,img:'img/island-passage.jpg',
+  d:'Long continuous swims at a steady current, with drills to hold your form when you tire. Builds the base everything else sits on.',
+  b:['Aerobic base and stamina','Open-water season prep','Pace is set to you, not the class']},
+ {k:'aerobic',type:'Aerobic',name:'Steady State',min:45,lvl:2,img:'img/island-islet.jpg',
+  d:'A steady cardio swim at conversational effort, with technique cues through the session. The easiest way into Aera Swim.',
+  b:['Cardio fitness and technique','Ideal first class','Kickboard and pull buoy provided']},
+ {k:'recovery',type:'Recovery + Mobility',name:'Rock Pool Reset',min:40,lvl:1,img:'img/rock-pool.jpg',
+  d:'An easy swim in warm water, a mobility flow on the mat and a few minutes of breathwork. Leave looser than you arrived.',
+  b:['Mobility, range and recovery','Pairs well with a clinic treatment','No swimming experience needed']}
+];
+const bars=n=>`<span class="int" aria-label="Intensity ${n} of 5">${[0,1,2,3,4].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
+$('homeClasses').innerHTML=CL.filter(c=>['strength','tempo','recovery'].includes(c.k)).map(c=>`<a class="cc" href="#classes"><img src="${c.img}" alt=""><span class="chip k-${c.k}">${c.type}</span><h3 class="h-card">${c.name}</h3><div class="meta"><span>${c.min} min</span>${bars(c.lvl)}</div></a>`).join('');
+$('classList').innerHTML=CL.map(c=>`<article class="wc"><div class="wcimg"><img src="${c.img}" alt=""></div><div><span class="chip k-${c.k}">${c.type}</span><h3 class="h-serif" style="margin:16px 0 12px">${c.name}</h3><div class="meta"><span>${c.min} min</span>${bars(c.lvl)}</div><p class="lead" style="margin-top:16px">${c.d}</p><ul>${c.b.map(x=>`<li>${x}</li>`).join('')}</ul><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn pri" href="#book" data-type="${c.k}">Book ${c.type}</a><a class="btn out" href="#timetable" data-filter="${c.k}">See times</a></div></div></article>`).join('');
+
+/* timetable */
+const CO={strength:'Jess',tempo:'Ari',endurance:'Tom',aerobic:'Mia',recovery:'Mia'};
+const SLOTS=[['6:15','tempo'],['7:30','strength'],['9:00','aerobic'],['12:15','aerobic'],['17:30','strength'],['18:45','endurance'],['20:00','recovery']];
+const ALT=[['6:15','strength'],['7:30','endurance'],['9:30','recovery'],['12:15','tempo'],['17:30','tempo'],['18:45','strength'],['20:00','aerobic']];
+const WK=[];
+const now=new Date();const base=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+for(let d=0;d<7;d++){
+ const dt=new Date(base);dt.setDate(base.getDate()+d);
+ const src=(dt.getDay()%2?SLOTS:ALT);
+ const list=(dt.getDay()===0||dt.getDay()===6)?src.filter((_,i)=>i!==3):src;
+ WK.push({dt,rows:list.map(([t,k],i)=>{const c=CL.find(x=>x.k===k);const left=(dt.getDate()*3+i*5)%7;return {t,k,c,left,coach:CO[k]}})});
+}
+const fmt=t=>{const[h,m]=t.split(':').map(Number);return {h:(h%12||12)+':'+String(m).padStart(2,'0'),ap:h<12?'am':'pm'}};
+const dn=d=>d.toLocaleDateString('en-US',{weekday:'short'});
+const row=(r,di)=>{const f=fmt(r.t);const full=r.left===0;return `<div class="row"><div class="t">${f.h}<small>${f.ap} · ${r.c.min} min</small></div><div><div class="nm">${r.c.name}</div><span class="chip k-${r.k}">${r.c.type}</span></div><div class="co muted">w/ ${r.coach}</div><div class="sp ${full?'full':'open'}">${full?'◌ Waitlist':'● '+r.left+(r.left===1?' lane':' lanes')+' left'}</div><a class="btn ${full?'out':'pri'} sm" href="#book" data-book="${di}|${r.t}|${r.k}">${full?'Join waitlist':'Book'}</a></div>`};
+let day=0,filt='all';
+const drawTT=()=>{
+ $('days').innerHTML=WK.map((w,i)=>`<button class="day" aria-pressed="${i===day}" data-day="${i}">${i===0?'Today':dn(w.dt)}<b>${w.dt.getDate()}</b></button>`).join('');
+ const keys=[['all','All classes'],...CL.map(c=>[c.k,c.type])];
+ $('filters').innerHTML=keys.map(([k,t])=>`<button class="chip ${k==='all'?'':'k-'+k}" aria-pressed="${filt===k}" data-f="${k}">${t}</button>`).join('');
+ const rs=WK[day].rows.filter(r=>filt==='all'||r.k===filt);
+ $('ttRows').innerHTML=rs.length?rs.map(r=>row(r,day)).join(''):`<div class="empty"><p class="h-card">No ${CL.find(c=>c.k===filt).type} classes on this day.</p><p class="muted" style="margin-top:6px">Try another day or show all classes.</p></div>`;
+};
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(b){day=+b.dataset.day;drawTT()}});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filt=b.dataset.f;drawTT()}});
+$('todayLabel').textContent='Today · '+base.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+const later=WK[0].rows.filter(r=>{const[h,m]=r.t.split(':').map(Number);return h*60+m>now.getHours()*60+now.getMinutes()});
+const useT=later.length>=2;if(!useT)$('todayLabel').textContent='Tomorrow · '+WK[1].dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+$('homeRows').innerHTML=(useT?later:WK[1].rows).slice(0,4).map(r=>row(r,useT?0:1)).join('');
+drawTT();
+
+/* clinic */
+const TR=[
+ {i:'lane',n:'Clinical assessment',min:60,p:160,d:'A full movement screen on land and a stroke review on video in the lane. You leave with a written plan.',b:['Shoulder, hip and spine range','Stroke analysis in your lane','Recommended classes and treatments']},
+ {i:'drop',n:'Lymphatic drainage',min:60,p:140,d:'Light, rhythmic massage that follows the lymphatic system, used after hard training blocks or travel.',b:['Gentle pressure, full body','Warm towels and quiet room','Book within a day of a big session']},
+ {i:'cup',n:'Cupping',min:30,p:85,d:'Static and gliding cups across the shoulders, lats and back, the muscles that do most of the work in the water.',b:['Can leave temporary marks','Often paired with a stretch','Add-on to any treatment: 15 min, $45']},
+ {i:'leaf',n:'Assisted stretch',min:45,p:110,d:'One-to-one stretching on the treatment table, focused on the ranges the assessment found tight.',b:['Hips, thoracic spine, shoulders','Good before Tempo or Endurance','Wear something you can move in']}
+];
+$('treatments').innerHTML=TR.map(t=>`<article class="tr"><div class="ico">${svg(t.i)}</div><div><span class="chip k-clinical">Clinical</span><h3 class="h-card" style="margin-top:10px">${t.n}</h3><p>${t.d}</p><ul>${t.b.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="price"><strong>$${t.p}</strong><span class="muted">${t.min} min</span><a class="btn out sm" href="#book" style="margin-top:12px">Book</a></div></article>`).join('');
+
+/* memberships */
+const PL=[
+ {n:'Intro week',a:49,u:'',d:'New to Aera',f:['Three classes in seven days','Any class format','Towels, caps and goggles included','One clinic assessment at half price'],b:'hot',c:'Start intro week'},
+ {n:'Unlimited',a:340,u:'/ month',d:'Most popular',f:['Unlimited classes','Book up to 14 days ahead','15% off every clinic treatment','Bring a friend once a month'],best:1,b:'pri',c:'Join Unlimited'},
+ {n:'Eight a month',a:240,u:'/ month',d:'Twice a week',f:['Eight classes each month','Book up to 7 days ahead','10% off clinic treatments','Unused classes roll over one month'],b:'out',c:'Join Eight'}
+];
+$('plans').innerHTML=PL.map(p=>`<div class="plan ${p.best?'best dark':''}"><p class="eye ${p.best?'':'muted'}">${p.d}</p><h3 class="h-card">${p.n}</h3><div class="amt">$${p.a}<small> ${p.u}</small></div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p.b}" href="#book">${p.c}</a></div>`).join('');
+$('packs').innerHTML=[['$40','Single class'],['$185','Five classes'],['$350','Ten classes'],['$420','Three clinic visits']].map(([a,b])=>`<div><strong>${a}</strong><span class="eye muted">${b}</span></div>`).join('');
+const FQ=[
+ ['Do I need to be a strong swimmer?','No. If you can swim one length of a pool, the current is set to you. Start with Aerobic or Recovery + Mobility.'],
+ ['How does an endless pool work?','A quiet propeller pushes a smooth current down a private pool. You swim against it and stay in place, like a treadmill for water. Your coach changes the speed during class.'],
+ ['What should I bring?','A swimsuit and trainers for the mat. Towels, caps, goggles, kickboards and toiletries are provided.'],
+ ['How warm is the water?','Around 32°C (about 90°F) in every lane, all year.'],
+ ['What is the cancellation policy?','Cancel up to 12 hours before class for a full credit. Later cancellations and no-shows use the class.']
+];
+$('faq').innerHTML=FQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* coaches */
+const CH=[['Jess','Head coach · Swim + Strength','poinciana','on-poinciana'],['Tom','Endurance','deep','on-deep'],['Ari','Tempo','tide','on-tide'],['Mia','Aerobic · Recovery + Mobility','kelp','on-kelp']];
+$('coaches').innerHTML=CH.map(([n,r,b,f])=>`<div class="coach"><div class="cface" style="background:var(--${b});color:var(--${f})" aria-hidden="true">${n[0]}</div><h3 class="h-card">${n}</h3><p class="muted">${r}</p></div>`).join('');
+
+/* booking */
+const bk={type:'aerobic',day:0,time:''};
+$('bkType').innerHTML=CL.map(c=>`<label><input type="radio" name="bkType" id="bk-${c.k}" value="${c.k}">${c.type}</label>`).join('');
+$('bkDay').innerHTML=WK.map((w,i)=>`<option value="${i}">${i===0?'Today, ':''}${w.dt.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}</option>`).join('');
+const fillTimes=()=>{
+ const rs=WK[bk.day].rows.filter(r=>r.k===bk.type);
+ $('bkTime').innerHTML=rs.length?rs.map(r=>{const f=fmt(r.t);return `<option value="${r.t}">${f.h} ${f.ap} · ${r.c.name}${r.left?'':' (waitlist)'}</option>`}).join(''):'<option value="">No class this day</option>';
+ if(rs.some(r=>r.t===bk.time))$('bkTime').value=bk.time;
+ bk.time=$('bkTime').value;
+};
+const sum=()=>{
+ const c=CL.find(x=>x.k===bk.type);const r=WK[bk.day].rows.find(x=>x.t===bk.time&&x.k===bk.type);const f=r?fmt(r.t):null;
+ $('bkSum').innerHTML=`<dt>Class</dt><dd>${c.type}</dd><dt>Day</dt><dd>${WK[bk.day].dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</dd><dt>Time</dt><dd>${f?f.h+' '+f.ap:'Pick another day'}</dd><dt>Length</dt><dd>${c.min} min</dd><dt>Coach</dt><dd>${r?r.coach:'—'}</dd><dt>Lanes left</dt><dd>${r?(r.left||'Waitlist'):'—'}</dd>`;
+};
+const syncBk=()=>{const ch=$('bk-'+bk.type);if(ch)ch.checked=true;$('bkDay').value=bk.day;fillTimes();sum()};
+$('bkType').addEventListener('change',e=>{bk.type=e.target.value;fillTimes();sum()});
+$('bkDay').addEventListener('change',e=>{bk.day=+e.target.value;fillTimes();sum()});
+$('bkTime').addEventListener('change',e=>{bk.time=e.target.value;sum()});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-book]');if(a){const[d,t,k]=a.dataset.book.split('|');bk.day=+d;bk.time=t;bk.type=k;syncBk()}
+ const b=e.target.closest('[data-type]');if(b){bk.type=b.dataset.type;syncBk()}
+ const f=e.target.closest('[data-filter]');if(f){filt=f.dataset.filter;day=0;drawTT()}
+});
+$('bookForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const em=$('bkEmail').value.trim(),ph=$('bkPhone').value.replace(/\D/g,'');
+ const okE=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em),okP=ph.length>=10;
+ $('fEmail').classList.toggle('err',!okE);$('fEmail').querySelector('.help').textContent=okE?'We send your lane code here.':'⚠ Enter an email like name@example.com.';
+ $('fPhone').classList.toggle('err',!okP);$('fPhone').querySelector('.help').textContent=okP?'For day-of changes only.':'⚠ Enter a full mobile number, 10 digits.';
+ if(!okE||!okP||!bk.time)return;
+ const c=CL.find(x=>x.k===bk.type),f=fmt(bk.time);
+ $('bkDone').hidden=false;
+ $('bkDone').textContent=`Preview only: in the live site, ${c.type} at ${f.h} ${f.ap} on ${WK[bk.day].dt.toLocaleDateString('en-US',{weekday:'long'})} would now be held for you. No booking was made.`;
+});
+syncBk();
+
+/* routing + header */
+const PAGES=['home','classes','timetable','clinic','memberships','about','book'];
+const hdr=$('hdr'),nav=$('nav'),mb=$('menuBtn');
+const setHdr=()=>{hdr.classList.toggle('over',scrollY<60)};
+const route=()=>{
+ const h=location.hash.slice(1);const p=PAGES.includes(h)?h:'home';
+ PAGES.forEach(x=>$('p-'+x).classList.toggle('on',x===p));
+ nav.querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+p));
+ nav.querySelectorAll('a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
+ nav.classList.remove('open');mb.setAttribute('aria-expanded','false');
+ document.title=(p==='home'?'Aera Swim':'Aera Swim · '+p[0].toUpperCase()+p.slice(1));
+ scrollTo(0,0);setHdr();
+};
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+addEventListener('scroll',setHdr,{passive:true});
+addEventListener('hashchange',route);
+route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
